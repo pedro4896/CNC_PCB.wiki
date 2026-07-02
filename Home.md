@@ -27,3 +27,9 @@ Para facilitar a leitura e navegação pela documentação, as páginas foram di
 *   **Cérebro (Controle):** Arduino Uno carregado com firmware **GRBL v0.9j** e placa de expansão CNC Shield V3.
 *   **Drivers de Motor:** Driver A4988 com suporte a microstepping de até 1/16 de passo.
 *   **Ferramenta de Corte (Spindle):** Retífica Dremel 3000 (ou similar de mercado) acoplada no eixo Z.
+
+---
+
+## 🎥 Vídeos e Referências
+
+*   **[Playlist Oficial DIY Dremel CNC (YouTube)](https://www.youtube.com/watch?v=HpL547Ndej4&list=PL2WNyP4cr1yz_UZvhduWa3cA6ylVMLebW)** - Playlist oficial com a série de vídeos detalhados passo a passo sobre a construção, eletrônica e operação da máquina, produzida por Nikodem Bartnik.
