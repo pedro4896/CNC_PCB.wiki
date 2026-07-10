@@ -1,6 +1,16 @@
 # Guia de Montagem Física
 
+![CNC Assembly Render](https://raw.githubusercontent.com/pedro4896/CNC_PCB/main/Imagens/cnc_assembly.png)
+
 A montagem mecânica da Dremel CNC deve ser feita de forma sistemática e cuidadosa. Um alinhamento imperfeito pode fazer com que os eixos travem, gerando perda de passos nos motores ou desgaste prematuro das peças 3D. 
+
+> [!NOTE]
+> Os arquivos tridimensionais estão localizados na pasta `Modelo3D/` do repositório. O modelo completo integrado da montagem pode ser aberto no Autodesk Fusion 360 através do arquivo [cnc_Dremel.f3d](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/cnc_Dremel.f3d).
+> As peças STL para impressão 3D estão organizadas por subpastas:
+> *   **Eixo X:** [Modelo3D/EixoX/](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoX) (Suportes laterais e carro principal do eixo X)
+> *   **Eixo Y:** [Modelo3D/EixoY/](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoY) (Suportes das guias lineares e de motor do eixo Y)
+> *   **Eixo Z:** [Modelo3D/EixoZ/](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoZ) (Placa base, suporte da retífica Dremel/Hilda e peças internas)
+> *   **Acessórios:** [Modelo3D/](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D) (Cantoneiras, tampas de perfil e acopladores)
 
 ---
 

@@ -52,13 +52,15 @@ Esta página contém a lista completa de todos os componentes necessários para 
 
 As peças devem ser impressas com pelo menos **3 ou 4 perímetros** e **infill (preenchimento) de 35% a 50%**, preferencialmente em padrão Gyroid ou Grid para garantir rigidez mecânica.
 
-*   `Y-Axis Rod Holder` (Suporte dos eixos lineares Y) - **4 peças**
-*   `X-Axis Carriage / Rod Holders` (Carrinho X e suporte das guias) - **2 peças** (Lados Esquerdo e Direito)
-*   `Z-Axis Carriage` (Placa base do eixo Z) - **1 peça**
-*   `Dremel Clamp` (Suporte de aperto da Dremel) - **1 peça**
-*   `Motor Mounts` (Suportes para motores NEMA 17) - **3 peças** (X, Y e Z)
-*   `T-Slot Corner Brackets` (Cantoneiras para reforço do frame de perfil) - **4 a 8 peças**
-*   `Lead Screw Nut Blocks` (Suporte para fixação da porca de latão T8 nos eixos) - **3 peças**
+*   **Suporte dos Eixos Y** (`Y-Axis Rod Holder`): [y_axis_rod_holder_left.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoY/y_axis_rod_holder_left.stl) e [y_axis_rod_holder_right.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoY/y_axis_rod_holder_right.stl) - **4 peças** (2 de cada ou 4 conforme a simetria).
+*   **Carrinho X e Suportes de Guia** (`X-Axis Carriage`): [x_axis_carriage_left.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoX/x_axis_carriage_left.stl) e [x_axis_carriage_right.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoX/x_axis_carriage_right.stl) - **2 peças** (Lado Esquerdo e Direito).
+*   **Carro do Eixo Z** (`Z-Axis Carriage`): [spindle_carriage.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoZ/spindle_carriage.stl) e [part_last.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoZ/part_last.stl) - **1 peça** de cada.
+*   **Suporte de Aperto da Retífica** (`Dremel Clamp`): [Homut1_My_Hilda.STL](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoZ/Homut1_My_Hilda.STL) e [Homut2_My_Hilda.STL](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoZ/Homut2_My_Hilda.STL) - **1 peça** para abraçar a microrretífica.
+*   **Suportes de Motor NEMA 17** (`Motor Mounts`): [y_axis_motor_holder_left.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoY/y_axis_motor_holder_left.stl) e [y_axis_motor_holder_right.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoY/y_axis_motor_holder_right.stl) - **3 peças** no total (incluindo suportes de motor do X, Y e Z).
+*   **Cantoneiras Corner Brackets** (`T-Slot Corner Brackets`): [corner_connector.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/corner_connector.stl) - **4 a 8 peças** (para reforço estrutural da base metálica 20x20).
+*   **Peças de Acoplamento e Extras**: 
+    *   [coupler.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/coupler.stl) - Acopladores sobressalentes.
+    *   [20x20_end_cap.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/20x20_end_cap.stl) - Acabamento para o perfil de alumínio.
 
 ---
 

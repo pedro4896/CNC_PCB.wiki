@@ -1,5 +1,7 @@
 # Eletrônica e Esquema de Conexões
 
+![CNC Electronics Schematic](https://raw.githubusercontent.com/pedro4896/CNC_PCB/main/Imagens/cnc_electronics.png)
+
 A parte eletrônica da CNC é responsável por receber os comandos G-Code do computador, traduzi-los em pulsos elétricos e enviar a energia necessária para os motores de passo moverem os eixos com precisão.
 
 ---

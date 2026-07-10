@@ -1,5 +1,7 @@
 # Documentação - CNC PCB
 
+![CNC PCB](https://raw.githubusercontent.com/pedro4896/CNC_PCB/main/Imagens/cnc.png)
+
 Bem-vindo à Wiki do projeto **CNC PCB**! Este repositório de documentação é dedicado ao projeto e construção de uma máquina de controle numérico computadorizado (CNC) para prototipagem rápida de Placas de Circuito Impresso (PCBs), além de corte e usinagem de materiais leves como plástico, acrílico e madeira.
 
 A base física e mecânica deste projeto foi inspirada no famoso design open-source **[DIY 3D Printed Dremel CNC](https://www.instructables.com/DIY-3D-Printed-Dremel-CNC/)** criado por **Nikodem Bartnik (Nikus)**.
