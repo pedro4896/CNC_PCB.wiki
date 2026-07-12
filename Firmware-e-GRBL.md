@@ -6,7 +6,7 @@ O **GRBL** é um software de controle de movimento de alta performance, open-sou
 
 ## 💾 Versão GRBL: 0.9j vs 1.1h
 
-No diretório `Firmware/grbl-master.zip` do seu projeto, a versão inclusa é o **GRBL v0.9j**. 
+Por questões de licença, os arquivos do firmware não vêm pré-inclusos no projeto, mas você pode baixar a versão recomendada (**GRBL v0.9j**) diretamente do [repositório oficial do GRBL](https://github.com/grbl/grbl/archive/master.zip).
 
 ### Diferenças e Compatibilidade de Pinos:
 *   **GRBL v0.9j:** Versão clássica, estável e amplamente testada. Ela introduziu o controle de velocidade do spindle por modulação por largura de pulso (PWM) através do pino **D11** e moveu o fim de curso do eixo Z para o pino **D12**.
@@ -19,9 +19,10 @@ No diretório `Firmware/grbl-master.zip` do seu projeto, a versão inclusa é o 
 
 Para compilar e enviar o GRBL para a placa Arduino Uno, siga os passos abaixo usando a **Arduino IDE**:
 
-1.  **Extrair os arquivos:** Extraia o arquivo `grbl-master.zip` localizado na pasta `Firmware`.
-2.  **Identificar a pasta correta:** Dentro da pasta extraída `grbl-master`, você verá uma subpasta chamada especificamente **`grbl`** (que contém arquivos como `config.h`, `grbl.h`, etc.).
-3.  **Adicionar biblioteca no Arduino IDE:**
+1.  **Baixar o Firmware:** Baixe o arquivo ZIP da versão desejada. Recomendamos o [GRBL v0.9j](https://github.com/grbl/grbl/archive/master.zip) oficial.
+2.  **Extrair os arquivos:** Extraia o arquivo ZIP baixado.
+3.  **Identificar a pasta correta:** Dentro da pasta extraída (por exemplo, `grbl-master`), você verá uma subpasta chamada especificamente **`grbl`** (que contém arquivos como `config.h`, `grbl.h`, etc.).
+4.  **Adicionar biblioteca no Arduino IDE:**
     *   Abra o Arduino IDE.
     *   Vá em **Rascunho > Incluir Biblioteca > Adicionar biblioteca .ZIP...**
     *   Navegue até a pasta extraída e selecione a subpasta interna **`grbl`** (ou selecione a pasta inteira, mas certifique-se de que a IDE reconheça a pasta contendo os arquivos fonte diretos e não uma pasta pai vazia).
