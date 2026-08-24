@@ -1,6 +1,6 @@
 # Guia de Montagem Física
 
-![CNC Assembly Render](https://raw.githubusercontent.com/pedro4896/CNC_PCB/main/Imagens/cnc_assembly.png)
+![CNC PCB](https://raw.githubusercontent.com/pedro4896/CNC_PCB/main/Imagens/cnc.png)
 
 A montagem mecânica da Dremel CNC deve ser feita de forma sistemática e cuidadosa. Um alinhamento imperfeito pode fazer com que os eixos travem, gerando perda de passos nos motores ou desgaste prematuro das peças 3D. 
 

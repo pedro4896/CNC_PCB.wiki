@@ -48,7 +48,7 @@ Digite `$$` e aperte Enter para exibir a lista de parâmetros. Abaixo estão as 
 | **$0** | Tempo de pulso do passo (µs) | `10` | Tempo do pulso digital enviado aos drivers de motor. |
 | **$1** | Atraso de desativação (ms) | `255` | **Crucial:** Mantém os motores sempre energizados (travados) mesmo parados, impedindo que o eixo Z caia devido ao peso da Dremel. |
 | **$2** | Inversão dos pinos de passo (máscara) | `0` | Define a polaridade dos pinos de passo. |
-| **$3** | Inversão dos pinos de direção (máscara) | `0` a `7` | **Inverte direção dos eixos.** Mude para `1` (inverte X), `2` (inverte Y) ou `4` (inverte Z) se os eixos moverem ao contrário do comandado. |
+| **$3** | Inversão dos pinos de direção (máscara) | `2` | Inverte a direção do eixo Y (máscara `00000010`). |
 | **$4** | Inversão do pino de habilitação (bool) | `0` | Mantém em nível lógico padrão (0 = ativo em LOW). |
 | **$5** | Inversão dos pinos de fim de curso (bool)| `0` | Define chaves fim de curso como Normalmente Abertas (0) ou Fechadas (1). |
 | **$6** | Inversão do pino do probe (bool) | `0` | Inversão do pino de zeramento de ferramenta (z-probe). |
@@ -56,26 +56,26 @@ Digite `$$` e aperte Enter para exibir a lista de parâmetros. Abaixo estão as 
 | **$11** | Desvio de junção (mm) | `0.010` | Suavidade nas curvas da trajetória do G-Code. |
 | **$12** | Tolerância de arco (mm) | `0.002` | Precisão ao desenhar círculos e arcos. |
 | **$13** | Relatório em polegadas (bool) | `0` | Usar sistema métrico (0 = Milímetros). |
-| **$20** | Limites lógicos (soft limits) | `0` (ou `1`) | Desativa/ativa parada por limite virtual com base no curso útil da máquina. |
-| **$21** | Limites físicos (hard limits) | `0` (ou `1`) | **Ative (1) se utilizar chaves fim de curso físicas** para parar a máquina em colisões. |
-| **$22** | Ciclo de homing (bool) | `0` (ou `1`) | Ative (1) se tiver fins de curso instalados e desejar fazer o auto-zeramento da máquina no início do trabalho. |
+| **$20** | Limites lógicos (soft limits) | `1` | Ativa a parada por limite virtual com base no curso útil da máquina. |
+| **$21** | Limites físicos (hard limits) | `1` | Ativa as chaves de fim de curso físicas para parar a máquina em caso de colisão. |
+| **$22** | Ciclo de homing (bool) | `1` | Ativa o ciclo de referenciamento da máquina. |
 | **$23** | Inversão da direção do homing | `0` | Ajusta a direção em que os eixos procuram a chave de fim de curso. |
 | **$24** | Velocidade lenta do homing (mm/min) | `25.000` | Velocidade de aproximação precisa ao pressionar a chave. |
-| **$25** | Velocidade rápida do homing (mm/min) | `500.000` | Velocidade de busca inicial da chave. |
-| **$26** | Filtro de debounce (ms) | `250` | Evita disparos falsos de fim de curso devido a ruído mecânico/elétrico. |
-| **$27** | Distância de recuo do homing (mm) | `1.000` | Distância que a CNC recua após bater na chave para desacioná-la. |
+| **$25** | Velocidade rápida do homing (mm/min) | `200.000` | Velocidade de busca inicial da chave. |
+| **$26** | Filtro de debounce (ms) | `20` | Evita disparos falsos de fim de curso devido a ruído mecânico/elétrico. |
+| **$27** | Distância de recuo do homing (mm) | `5.000` | Distância que a CNC recua após bater na chave para desacioná-la. |
 | **$100** | Passos por mm do eixo X | `400.000` | Passos/mm para motor NEMA 17 + Driver A4988 em 1/16 + Fuso T8 comum. |
 | **$101** | Passos por mm do eixo Y | `400.000` | Passos/mm para motor NEMA 17 + Driver A4988 em 1/16 + Fuso T8 comum. |
 | **$102** | Passos por mm do eixo Z | `400.000` | Passos/mm para motor NEMA 17 + Driver A4988 in 1/16 + Fuso T8 comum. |
-| **$110** | Velocidade máxima do eixo X (mm/min) | `1200.000` | Limite de velocidade de movimentação rápida em vazio. |
-| **$111** | Velocidade máxima do eixo Y (mm/min) | `1200.000` | Limite de velocidade de movimentação rápida em vazio. |
-| **$112** | Velocidade máxima do eixo Z (mm/min) | `800.000` | Eixo Z é mais pesado e sensível; limite a velocidade rápida para evitar travamentos. |
-| **$120** | Aceleração do eixo X ($mm/s^2$) | `50.000` | Aceleração recomendada. Aumentar se a máquina for muito rígida; reduzir se perder passos. |
-| **$121** | Aceleração do eixo Y ($mm/s^2$) | `50.000` | Aceleração recomendada. |
-| **$122** | Aceleração do eixo Z ($mm/s^2$) | `50.000` | Aceleração recomendada. |
-| **$130** | Curso máximo do eixo X (mm) | `220.000` | Limite útil de curso no eixo X. Ajuste conforme suas guias lineares. |
-| **$131** | Curso máximo do eixo Y (mm) | `380.000` | Limite útil de curso no eixo Y. Ajuste conforme suas guias lineares. |
-| **$132** | Curso máximo do eixo Z (mm) | `60.000` | Limite útil de curso no eixo Z. Ajuste conforme suas guias lineares. |
+| **$110** | Velocidade máxima do eixo X (mm/min) | `500.000` | Limite de velocidade de movimentação rápida em vazio. |
+| **$111** | Velocidade máxima do eixo Y (mm/min) | `500.000` | Limite de velocidade de movimentação rápida em vazio. |
+| **$112** | Velocidade máxima do eixo Z (mm/min) | `500.000` | Limite de velocidade de movimentação rápida em vazio. |
+| **$120** | Aceleração do eixo X ($mm/s^2$) | `10.000` | Aceleração configurada para o eixo X. |
+| **$121** | Aceleração do eixo Y ($mm/s^2$) | `10.000` | Aceleração configurada para o eixo Y. |
+| **$122** | Aceleração do eixo Z ($mm/s^2$) | `10.000` | Aceleração configurada para o eixo Z. |
+| **$130** | Curso máximo do eixo X (mm) | `163.000` | Limite útil de curso no eixo X. |
+| **$131** | Curso máximo do eixo Y (mm) | `400.000` | Limite útil de curso no eixo Y. |
+| **$132** | Curso máximo do eixo Z (mm) | `45.000` | Limite útil de curso no eixo Z. |
 
 ### Como Enviar um Novo Valor:
 Para alterar qualquer parâmetro via console serial, basta digitar a sintaxe correspondente e dar Enter. 
