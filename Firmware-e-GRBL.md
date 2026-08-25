@@ -8,10 +8,15 @@ O **GRBL** é um software de controle de movimento de alta performance, open-sou
 
 Por questões de licença, os arquivos do firmware não vêm pré-inclusos no projeto, mas você pode baixar a versão recomendada (**GRBL v0.9j**) diretamente do [repositório oficial do GRBL](https://github.com/grbl/grbl/archive/master.zip).
 
-### Diferenças e Compatibilidade de Pinos:
-*   **GRBL v0.9j:** Versão clássica, estável e amplamente testada. Ela introduziu o controle de velocidade do spindle por modulação por largura de pulso (PWM) através do pino **D11** e moveu o fim de curso do eixo Z para o pino **D12**.
-*   **GRBL v1.1h:** Versão mais recente e com melhorias de desempenho (controle em tempo real de avanço/velocidade, modo Jog otimizado para movimentação manual e suporte a gravação a Laser com ajuste dinâmico de potência). 
-*   **Mapeamento de Pinos:** Ambas as versões (0.9 e 1.1) possuem **o mesmo esquema de pinagem** na CNC Shield V3. Portanto, a transição entre elas é puramente via software, sem alterações na fiação física.
+### Diferenças e Mapeamento de Pinos:
+*   **GRBL v0.9j & v1.1h:** Ambas as versões utilizam o mesmo esquema de pinagem. O controle de velocidade do Spindle/Laser (PWM) é feito via pino **D11**, e o fim de curso do Eixo Z é lido no pino **D12**.
+*   **Mapeamento Físico na CNC Shield V3.00:**  
+    Como a CNC Shield V3 foi criada na época do GRBL v0.8, a serigrafia impressa na placa difere do layout atual do GRBL v0.9/v1.1:
+    *   **Endstop Eixo X:** Conectar em **`X-`** (Arduino D9)
+    *   **Endstop Eixo Y:** Conectar em **`Y-`** (Arduino D10)
+    *   **Endstop Eixo Z:** Conectar em **`SpnEn` / `SpindleEsq`** (Arduino D12 - localizado na barra à esquerda)
+    *   **Spindle PWM / Laser:** Conectar em **`Z-`** (Arduino D11)
+*   Para um detalhamento gráfico e explicativo completo do motivo da troca de pinos, veja a seção de [[Eletronica-e-Esquema|Eletrônica e Esquema Elétrico]].
 
 ---
 

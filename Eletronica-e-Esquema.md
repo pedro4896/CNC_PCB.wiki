@@ -93,13 +93,45 @@ Os motores de passo NEMA 17 possuem 4 fios organizados em 2 bobinas (Bobina A e 
 
 ---
 
-## 🛑 5. Chaves Fim de Curso (Limit Switches)
+## 🛑 5. Chaves Fim de Curso (Limit Switches) e Esquema de Ligação
 
 As chaves fim de curso garantem que a máquina saiba onde é o ponto inicial (`Homing`) e pare imediatamente caso ultrapasse os limites físicos (`Hard Limits`).
 
-*   **Pinos na CNC Shield:** Conecte nos pinos pretos e brancos identificados na lateral direita da placa:
-    *   `X-` / `X+` (Fim de curso do Eixo X)
-    *   `Y-` / `Y+` (Fim de curso do Eixo Y)
-    *   `Z-` / `Z+` (Fim de curso do Eixo Z)
-*   **Modo de Ligação:** Ligue a chave fim de curso usando os pinos $GND$ e o pino de sinal correspondente.
-*   **Atenção com Ruído Elétrico:** Cabos de fim de curso correndo paralelos aos cabos dos motores podem sofrer interferência eletromagnética (EMI), acionando o alarme falsamente. É recomendado usar cabos blindados ou adicionar um capacitor de $100\text{nF}$ em paralelo nos pinos da chave para filtrar ruídos.
+### 📌 Tabela de Conexão dos Endstops na CNC Shield V3:
+
+| Endstop / Componente | Pino Conector na CNC Shield V3 | Pino no Arduino Uno | Observação |
+| :--- | :--- | :---: | :--- |
+| **Endstop Eixo X** | **`X-`** (ou `X+`) | **D9** | Sinal + GND |
+| **Endstop Eixo Y** | **`Y-`** (ou `Y+`) | **D10** | Sinal + GND |
+| **Endstop Eixo Z** | **`SpnEn` / `SpindleEsq`** | **D12** | **Conectar no pino `SpnEn` (na barra à esquerda da placa)!** |
+| **Spindle PWM / Laser** | **`Z-`** (ou `Z+`) | **D11** | Controle de velocidade PWM do Spindle / Laser |
+
+---
+
+### ❓ Por que o Endstop Z é conectado no `SpnEn` (`SpindleEsq`) e não no `Z-`?
+
+> [!IMPORTANT]
+> **Entenda o motivo da troca (GRBL v0.9+ / v1.1+ vs. CNC Shield V3.00):**
+> 
+> 1. **Histórico da CNC Shield V3.00 (Projeto GRBL v0.8):**  
+>    A placa CNC Shield V3 foi projetada originalmente no padrão do **GRBL v0.8**, em que o pino **D11** do Arduino era o limite do eixo Z (`Z-Limit`) e o pino **D12** era a habilitação do Spindle (`Spindle Enable`). Por essa razão, a serigrafia (impressão física) da placa traz os conectores do topo rotulados como `Z-` e `Z+` (ligados ao D11) e o conector na barra à esquerda rotulado como `SpnEn` (ligado ao D12).
+> 
+> 2. **Atualização do GRBL (v0.9j e v1.1h):**  
+>    Para permitir controle de velocidade variável do Spindle por PWM (ou controle de potência de gravadores a Laser), os desenvolvedores do GRBL mudaram a saída PWM para o pino **D11** do Arduino (que possui timer de hardware de 8 bits dedicado para PWM no ATmega328P). Em contrapartida, o sinal de fim de curso do **Eixo Z** foi movido para o pino **D12**.
+> 
+> 3. **Mapeamento Prático na CNC Shield V3:**  
+>    * **Pino D11 (Spindle PWM / Laser):** Está fisicamente ligado ao conector marcado como **`Z-` / `Z+`** na CNC Shield.
+>    * **Pino D12 (Fim de Curso Z / Z-Limit):** Está fisicamente ligado ao conector marcado como **`SpnEn`** (localizado no bloco de comandos na lateral esquerda da CNC Shield, comumente referido como `SpindleEsq`).
+> 
+> **Resumo:**  
+> Se você plugar o Endstop Z no conector `Z-`, o Arduino tentará ler a chave no pino D11 (reservado ao PWM do Spindle) e o ciclo de *Homing* do eixo Z falhará. Por isso, no GRBL 0.9 e 1.1 com CNC Shield V3, **o Endstop Z deve ser plugado no conector `SpnEn` / `SpindleEsq`**.
+
+---
+
+### 🔌 Modo de Ligação Física:
+*   **Conexão de 2 Pinos:** Ligue cada chave fim de curso utilizando o pino de **Sinal** (linha superior/interna) e o pino de **GND** (linha correspondente) na CNC Shield.
+*   **Chaves Mecânicas:** Não há polaridade específica para chaves microswitch de 2 pinos operando em modo Normalmente Aberto (NO).
+*   **Filtro de Ruído Elétrico (EMI):** Fios de fim de curso correndo em paralelo com cabos dos motores de passo podem captar interferências eletromagnéticas, acionando o alarme falso de limite (`Hard Limit`). Recomenda-se:
+    * Usar cabos trançados ou blindados.
+    * Soldar um capacitor cerâmico de **$100\text{nF}$** em paralelo nos terminais da chave fim de curso ou nos pinos da shield.
+    * Manter o parâmetro de debounce ativado no GRBL (`$26=250`).
