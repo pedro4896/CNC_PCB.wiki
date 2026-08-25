@@ -17,7 +17,7 @@ Para facilitar a leitura e navegação pela documentação, as páginas foram di
 *   🛠️ **[[Montagem|Guia de Montagem]]** - O passo a passo e dicas cruciais de alinhamento físico dos eixos.
 *   ⚡ **[[Eletronica-e-Esquema|Eletrônica e Esquema Elétrico]]** - Conexão do Arduino Uno + CNC Shield V3, drivers A4988, ajuste de corrente (Vref) e fim de curso.
 *   💾 **[[Firmware-e-GRBL|Firmware e Configurações GRBL]]** - Instalação e parâmetros específicos da versão GRBL 0.9j instalada neste projeto.
-*   📐 **[[Calibracao-e-Operacao|Calibração e Operação (Software)]]** - Cálculo dos passos por milímetro (steps/mm), calibração fina, uso do Candle/UGS e fluxo de trabalho para fabricação de PCBs.
+*   📐 **[[Calibracao-e-Operacao|Calibração e Operação (Software)]]** - Cálculo dos passos por milímetro (steps/mm), calibração fina, uso do UGS Platform e fluxo de trabalho para fabricação de PCBs.
 
 ---
 

@@ -49,14 +49,14 @@ Mesmo calculando a teoria, folgas mecânicas ou variações na fabricação dos 
 
 O G-Code Sender é o programa que roda no computador, abre o arquivo G-Code e o transmite linha por linha via cabo USB para o Arduino.
 
-### Recomendação Principal: **Candle (grblControl)**
-O **Candle** é o software mais recomendado para este projeto de fresadora CNC de PCBs por um motivo muito importante: a função de **Heightmap (Mapa de Altura)**.
-*   **Por que o Heightmap é crucial?** A placa de fenolite cobreada nunca é 100% plana, e a mesa de sacrifício também pode ter imperfeições de nível. Ao fresar trilhas de circuito impresso, a profundidade de corte da fresa deve ser de apenas **0.05 mm a 0.1 mm**. Se a placa subir 0.1 mm em um canto, a fresa quebrará ou cortará fundo demais; se descer 0.1 mm no outro, não retirará a camada de cobre.
-*   **Como funciona:** Você conecta um jacaré de metal conectado ao pino de **Probe** do CNC Shield na placa de cobre e um clipe ou fio de metal na própria broca (Z-Probe). O Candle faz uma varredura automática, encostando a broca na placa em vários pontos para medir a curvatura da superfície. Em seguida, ele corrige o arquivo G-Code dinamicamente em tempo real compensando essas variações na altura Z.
+### Recomendação Principal: **Universal Gcode Sender (UGS Platform)**
+O **Universal Gcode Sender (UGS Platform)** é o software recomendado para este projeto de fresadora CNC por sua alta robustez, interface gráfica completa, compatibilidade multiplataforma e excelente suporte à ferramenta de **Auto-Leveler (Mapeamento de Altura / Heightmap)**.
+*   **Por que o Auto-Leveler é crucial?** A placa de fenolite cobreada nunca é 100% plana, e a mesa de sacrifício também pode ter imperfeições de nível. Ao fresar trilhas de circuito impresso, a profundidade de corte da fresa deve ser de apenas **0.05 mm a 0.1 mm**. Se a placa subir 0.1 mm em um canto, a fresa quebrará ou cortará fundo demais; se descer 0.1 mm no outro, não retirará a camada de cobre.
+*   **Como funciona:** Você conecta um clipe jacaré ligado ao pino de **Probe** do CNC Shield na placa de cobre e outro na própria broca (Z-Probe). O UGS Platform faz uma varredura automática através do plugin de Auto-Leveler, encostando a broca na placa em vários pontos para medir a curvatura da superfície. Em seguida, ele aplica o mapa de altura e corrige a trajetória do G-Code dinamicamente para compensar as variações na altura Z.
 
 ### Outras Alternativas de Software:
-*   **Universal Gcode Sender (UGS):** Muito robusto, multiplataforma (Java), excelente para visualização 3D e controle geral de usinagem 3D.
-*   **LaserGRBL:** Excelente caso pretenda usar a máquina com um módulo laser no futuro.
+*   **Candle (grblControl):** Software leve open-source para GRBL, bastante utilizado em máquinas CNC de pequeno porte.
+*   **LaserGRBL:** Excelente alternativa caso pretenda utilizar a máquina com um módulo laser no futuro.
 
 ---
 
@@ -73,7 +73,7 @@ graph TD
     D --> D2(Furação de Vias .nc)
     D --> D3(Recorte do Contorno .nc)
     D1 & D2 & D3 --> E[Fixar Placa de Fenolite na Mesa]
-    E --> F[Conectar sensor Probe / Mapear Altura Z - Heightmap no Candle]
+    E --> F[Conectar sensor Probe / Mapear Altura Z - Auto-Leveler no UGS Platform]
     F --> G[Fresar Isolamento]
     G --> H[Furar Placa]
     H --> I[Recortar Placa]
@@ -91,9 +91,9 @@ graph TD
 2.  **Operação Física:**
     *   Fixe a placa de fenolite limpa com fita dupla-face grossa ou grampos mecânicos sobre a mesa de sacrifício de MDF.
     *   Faça o zeramento dos eixos X e Y no canto inferior esquerdo da placa física.
-    *   Realize o mapeamento da altura (**Heightmap**) antes de iniciar a usinagem das trilhas.
+    *   Realize o mapeamento da altura (**Auto-Leveler**) no UGS Platform antes de iniciar a usinagem das trilhas.
     *   Ligue a retífica Dremel 3000 em rotação alta (velocidade 5 ou 6 no seletor).
-    *   Inicie o G-Code de isolamento das trilhas no Candle.
+    *   Inicie o G-Code de isolamento das trilhas no UGS Platform.
     *   Substitua a fresa V-bit pelas brocas de perfuração nas medidas corretas para os furos dos componentes e rode o G-code de furação.
     *   Por fim, faça o corte do contorno da placa.
     *   **Pós-Processamento:** Remova a placa, lixe levemente com esponja de aço ou lixa d'água grão 1200 para retirar rebarbas de cobre e passe verniz protetor (verniz para PCB ou breu diluído em álcool isopropílico) para evitar a oxidação do cobre exposto.

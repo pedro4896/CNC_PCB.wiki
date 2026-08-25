@@ -44,7 +44,7 @@ Para compilar e enviar o GRBL para a placa Arduino Uno, siga os passos abaixo us
 
 ## ⚙️ Parâmetros de Configuração do GRBL ($)
 
-Uma vez que o firmware está gravado, conecte-se ao Arduino utilizando o console serial do seu software de controle (ex: Candle ou console serial do Arduino IDE em **115200 Baud Rate**). 
+Uma vez que o firmware está gravado, conecte-se ao Arduino utilizando o console serial do seu software de controle (ex: **UGS Platform - Universal Gcode Sender** ou console serial do Arduino IDE em **115200 Baud Rate**). 
 
 Digite `$$` e aperte Enter para exibir a lista de parâmetros. Abaixo estão as configurações e os valores recomendados para a Dremel CNC:
 
@@ -80,7 +80,7 @@ Digite `$$` e aperte Enter para exibir a lista de parâmetros. Abaixo estão as 
 | **$122** | Aceleração do eixo Z ($mm/s^2$) | `10.000` | Aceleração configurada para o eixo Z. |
 | **$130** | Curso máximo do eixo X (mm) | `163.000` | Limite útil de curso no eixo X. |
 | **$131** | Curso máximo do eixo Y (mm) | `400.000` | Limite útil de curso no eixo Y. |
-| **$132** | Curso máximo do eixo Z (mm) | `45.000` | Limite útil de curso no eixo Z. |
+| **$132** | Curso máximo do eixo Z (mm) | `50.000` | Limite útil de curso no eixo Z. |
 
 ### Como Enviar um Novo Valor:
 Para alterar qualquer parâmetro via console serial, basta digitar a sintaxe correspondente e dar Enter. 
