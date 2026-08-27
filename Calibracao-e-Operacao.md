@@ -50,17 +50,67 @@ Mesmo calculando a teoria, folgas mecânicas ou variações na fabricação dos 
 O G-Code Sender é o programa que roda no computador, abre o arquivo G-Code e o transmite linha por linha via cabo USB para o Arduino.
 
 ### Recomendação Principal: **Universal Gcode Sender (UGS Platform)**
-O **Universal Gcode Sender (UGS Platform)** é o software recomendado para este projeto de fresadora CNC por sua alta robustez, interface gráfica completa, compatibilidade multiplataforma e excelente suporte à ferramenta de **Auto-Leveler (Mapeamento de Altura / Heightmap)**.
-*   **Por que o Auto-Leveler é crucial?** A placa de fenolite cobreada nunca é 100% plana, e a mesa de sacrifício também pode ter imperfeições de nível. Ao fresar trilhas de circuito impresso, a profundidade de corte da fresa deve ser de apenas **0.05 mm a 0.1 mm**. Se a placa subir 0.1 mm em um canto, a fresa quebrará ou cortará fundo demais; se descer 0.1 mm no outro, não retirará a camada de cobre.
-*   **Como funciona:** Você conecta um clipe jacaré ligado ao pino de **Probe** do CNC Shield na placa de cobre e outro na própria broca (Z-Probe). O UGS Platform faz uma varredura automática através do plugin de Auto-Leveler, encostando a broca na placa em vários pontos para medir a curvatura da superfície. Em seguida, ele aplica o mapa de altura e corrige a trajetória do G-Code dinamicamente para compensar as variações na altura Z.
-
-### Outras Alternativas de Software:
-*   **Candle (grblControl):** Software leve open-source para GRBL, bastante utilizado em máquinas CNC de pequeno porte.
-*   **LaserGRBL:** Excelente alternativa caso pretenda utilizar a máquina com um módulo laser no futuro.
+O **Universal Gcode Sender (UGS Platform)** é o software recomendado para este projeto de fresadora CNC por sua alta robustez, interface gráfica completa, compatibilidade multiplataforma e excelente suporte à ferramenta de **Auto-Leveler (Mapeamento de Altura / Heightmap)** e ao assistente de **Z-Probe Wizard**.
 
 ---
 
-## 🖨️ 4. Fluxo de Trabalho Completo para Fresar PCBs
+## 🎯 4. Utilização do Sensor Probe Z para Zeramento e Auto-Leveling
+
+### 📌 Procedimento de Zeramento Automático do Eixo Z (Z-Zeroing):
+Para definir o ponto zero do eixo Z com precisão utilizando o bloco 3D `Modelo3D/Probe-Z.3mf`:
+
+1. **Preparação Física:**  
+   * Posicione o bloco **Probe-Z** sobre a superfície do material ou placa de fenolite.
+   * Conecte o cabo de sinal ao bloco Probe-Z (pino **A5 / SCL** da CNC Shield).
+   * Prenda o clipe jacaré (pino **GND**) diretamente na broca V-bit ou no mandril metálico da Dremel.
+   * Posicione a fresa manualmente ou via comutador de movimento do UGS alguns milímetros acima do bloco Probe.
+
+2. **Comando de Apalpamento (G38.2):**  
+   No console do UGS (ou utilizando a janela dedicada de *Z-Probe*), execute o comando:
+   ```gcode
+   G38.2 Z-20 F30
+   ```
+   * **`G38.2`**: Comando de probing com parada automática na detecção do toque.
+   * **`Z-20`**: Distância máxima de busca descendente (até 20 mm).
+   * **`F30`**: Velocidade de avanço lenta (30 mm/min) para garantir precisão e evitar quebra da ponta da fresa.
+
+3. **Definição da Altura de Referência (G92):**  
+   Assim que a fresa encostar no bloco condutor, a CNC parará imediatamente. Sabendo a espessura física exata do seu bloco impresso (ex: `16.00 mm`), envie o comando de compensação:
+   ```gcode
+   G92 Z16.0
+   ```
+   Em seguida, eleve o eixo Z para uma posição de segurança:
+   ```gcode
+   G0 Z20.0
+   ```
+   *   **Atenção:** Remova o bloco Probe-Z e desconecte o clipe jacaré da broca antes de ligar a Dremel ou iniciar o G-Code!
+
+---
+
+### 🗺️ Mapeamento de Altura da PCB (Auto-Leveler / Heightmap no UGS):
+
+Como as placas de circuito impresso possuem pequenas curvaturas e desníveis que superam a profundidade de usinagem das trilhas ($0.05\text{ mm}$ a $0.1\text{ mm}$), utilize o assistente de Auto-Leveler antes de cada corte:
+
+```mermaid
+graph TD
+    A[Fixar Placa de Fenolite na Mesa] --> B[Conectar Clipe Jacaré no Mandril e Sinal no Cobre]
+    B --> C[Abrir Plugin Auto-Leveler no UGS]
+    C --> D[Definir Limites da Malha X/Y e Resolução]
+    D --> E[Executar Varredura Automática - Probe Grid]
+    E --> F[Aplicar Mapeamento ao G-Code no UGS]
+    F --> G[Remover Fios de Probe e Iniciar Usinagem]
+```
+
+1. **Conexão:** Prenda o clipe jacaré (`GND`) na broca e conecte o cabo de sinal (`A5`) diretamente na superfície metálica de cobre da PCB.
+2. **Configuração da Malha:** No UGS Platform, acesse **Window > Plugins > Auto-Leveler**.
+   * Defina a área de varredura correspondente às dimensões do seu circuito impresso (ex: $X: 0 \to 80\text{mm}$, $Y: 0 \to 50\text{mm}$).
+   * Configure o número de pontos de sondagem (ex: grade de $5 \times 5$ pontos).
+3. **Execução do Probing:** Clique em **Scan Grid**. A CNC visitará sequencialmente cada ponto da grade, realizando o toque suave e registrando a altitude Z real de cada posição da placa cobreada.
+4. **Aplicação do Map:** Clique em **Apply to Controller / Gcode**. O UGS recalculará automaticamente a trajetória $Z$ de cada comando no seu arquivo G-Code de isolamento para acompanhar perfeitamente as ondulações da superfície.
+
+---
+
+## 🖨️ 5. Fluxo de Trabalho Completo para Fresar PCBs
 
 O processo de criação de uma placa de circuito impresso na CNC segue estes passos lógicos:
 

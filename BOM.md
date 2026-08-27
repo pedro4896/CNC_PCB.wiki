@@ -35,6 +35,7 @@ Esta página contém a lista completa de todos os componentes necessários para 
 | **Motor de Passo NEMA 17**| Torque mín. de 4.2 kg.cm (1.8°/passo)| 3 | Modelo recomendado: 17HS4401 (1.5A a 1.7A) |
 | **Fonte Chaveada** | Fonte 12V 10A ou 24V 5A DC | 1 | 24V oferece melhor torque em velocidades altas |
 | **Chaves de Fim de Curso**| Microswitch com haste metálica | 3 a 6 | Para Homing e segurança (opcional, recomendado) |
+| **Kit Sensor Touch Probe**| Clipe jacaré + cabo 2 vias + conector Dupont | 1 | Ligado aos pinos `Probe` (A5) e `GND` da CNC Shield |
 | **Ventoinha 40x40mm** | Cooler de 12V ou 24V | 1 | Para refrigeração dos drivers na CNC Shield |
 
 ---
@@ -56,6 +57,7 @@ As peças devem ser impressas com pelo menos **3 ou 4 perímetros** e **infill (
 *   **Carrinho X e Suportes de Guia** (`X-Axis Carriage`): [x_axis_carriage_left.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoX/x_axis_carriage_left.stl) e [x_axis_carriage_right.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoX/x_axis_carriage_right.stl) - **2 peças** (Lado Esquerdo e Direito).
 *   **Carro do Eixo Z** (`Z-Axis Carriage`): [spindle_carriage.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoZ/spindle_carriage.stl) e [part_last.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoZ/part_last.stl) - **1 peça** de cada.
 *   **Suporte de Aperto da Retífica** (`Dremel Clamp`): [Homut1_My_Hilda.STL](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoZ/Homut1_My_Hilda.STL) e [Homut2_My_Hilda.STL](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoZ/Homut2_My_Hilda.STL) - **1 peça** para abraçar a microrretífica.
+*   **Bloco Touch Sensor Z** (`Z Probe Block`): [Probe-Z.3mf](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/Probe-Z.3mf) - **1 peça** (bloco de toque / suporte isolado para o sensor Z de zeramento e auto-leveling).
 *   **Suportes de Motor NEMA 17** (`Motor Mounts`): [y_axis_motor_holder_left.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoY/y_axis_motor_holder_left.stl) e [y_axis_motor_holder_right.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/EixoY/y_axis_motor_holder_right.stl) - **3 peças** no total (incluindo suportes de motor do X, Y e Z).
 *   **Cantoneiras Corner Brackets** (`T-Slot Corner Brackets`): [corner_connector.stl](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/corner_connector.stl) - **4 a 8 peças** (para reforço estrutural da base metálica 20x20).
 *   **Peças de Acoplamento e Extras**: 

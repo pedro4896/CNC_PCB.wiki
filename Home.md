@@ -13,11 +13,11 @@ A base física e mecânica deste projeto foi inspirada no famoso design open-sou
 Para facilitar a leitura e navegação pela documentação, as páginas foram divididas nos seguintes tópicos:
 
 *   📖 **[[Home|Página Inicial]]** - Visão geral do projeto e links rápidos.
-*   📋 **[[BOM|Lista de Materiais (BOM)]]** - Todos os componentes mecânicos, eletrônicos, hardware e peças 3D necessárias.
-*   🛠️ **[[Montagem|Guia de Montagem]]** - O passo a passo e dicas cruciais de alinhamento físico dos eixos.
-*   ⚡ **[[Eletronica-e-Esquema|Eletrônica e Esquema Elétrico]]** - Conexão do Arduino Uno + CNC Shield V3, drivers A4988, ajuste de corrente (Vref) e fim de curso.
-*   💾 **[[Firmware-e-GRBL|Firmware e Configurações GRBL]]** - Instalação e parâmetros específicos da versão GRBL 0.9j instalada neste projeto.
-*   📐 **[[Calibracao-e-Operacao|Calibração e Operação (Software)]]** - Cálculo dos passos por milímetro (steps/mm), calibração fina, uso do UGS Platform e fluxo de trabalho para fabricação de PCBs.
+*   📋 **[[BOM|Lista de Materiais (BOM)]]** - Todos os componentes mecânicos, eletrônicos, hardware, sensor Probe Z e peças 3D necessárias.
+*   🛠️ **[[Montagem|Guia de Montagem]]** - O passo a passo, dicas de alinhamento dos eixos e montagem do sensor Probe Z.
+*   ⚡ **[[Eletronica-e-Esquema|Eletrônica e Esquema Elétrico]]** - Conexão do Arduino Uno + CNC Shield V3, drivers A4988, ajuste de Vref, fim de curso e pino do sensor Touch Probe Z (A5).
+*   💾 **[[Firmware-e-GRBL|Firmware e Configurações GRBL]]** - Instalação e parâmetros específicos da versão GRBL 0.9j (parâmetros de probe $6).
+*   📐 **[[Calibracao-e-Operacao|Calibração e Operação (Software)]]** - Cálculo de steps/mm, calibração fina, uso do bloco Probe Z, Auto-Leveler no UGS Platform e fluxo de fabricação de PCBs.
 
 ---
 

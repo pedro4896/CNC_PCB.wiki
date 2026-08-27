@@ -135,3 +135,38 @@ As chaves fim de curso garantem que a máquina saiba onde é o ponto inicial (`H
     * Usar cabos trançados ou blindados.
     * Soldar um capacitor cerâmico de **$100\text{nF}$** em paralelo nos terminais da chave fim de curso ou nos pinos da shield.
     * Manter o parâmetro de debounce ativado no GRBL (`$26=250`).
+
+---
+
+## 🔍 6. Sensor Touch Probe Z (Sensor de Nivelamento e Zeramento)
+
+O **Sensor Probe Z** é uma ferramenta indispensável para usinagem de placas de circuito impresso (PCBs), permitindo o zeramento preciso da altura da fresa e a execução do mapeamento automático de desnível (*Auto-Leveler* / *Heightmap*).
+
+### 📌 Mapeamento do Conector na CNC Shield V3:
+
+| Componente | Conector na CNC Shield V3 | Pino no Arduino Uno | Observação |
+| :--- | :--- | :---: | :--- |
+| **Sinal do Probe** | **`SCL`** ou **`Probe`** | **A5** | Linha de Sinal (Pull-up interno ativado) |
+| **Terra do Probe** | **`GND`** | **GND** | Linha de Referência de Terra |
+
+> [!NOTE]
+> Na CNC Shield V3.00, os pinos de Probe ficam localizados no canto superior direito da placa, junto aos pinos da interface I2C marcados como **`SCL`** (Sinal - A5) e **`GND`** (ou no bloco de comando inferior marcado como `CoolEn`/`Resume`/`Hold`/`Abort`/`Probe`).
+
+---
+
+### 🔌 Lógica de Funcionamento e Esquema Elétrico:
+
+1. **Lógica de Sinal:**  
+   O firmware GRBL mantém o pino **A5** alimentado internamente em **5V (HIGH)** via resistor de pull-up do ATmega328P. Quando a fresa metálica toca a superfície condutora do bloco Probe:
+   $$\text{Circuito Fechado} \implies \text{Pino A5 curto-circuitado com GND} \implies \text{Nível Lógico } \textbf{LOW}\ (0\text{V})$$
+   O GRBL detecta instantaneamente a queda de tensão e interrompe a descida do eixo Z.
+
+2. **Fiação do Sensor (Conexão Dupla):**
+   * **Polo 1 (Sinal A5):** Conectado ao conector **`SCL` / `Probe`** da CNC Shield e levado até a placa condutora de toque montada no bloco 3D `Modelo3D/Probe-Z.3mf` (ou preso diretamente à placa cobreada de fenolite via grampo).
+   * **Polo 2 (GND):** Conectado ao pino **`GND`** da CNC Shield e finalizado em um **clipe jacaré (alligator clip)** preso na hastes da fresa / mandril da Dremel 3000.
+
+3. **Proteção contra Interferência Eletromagnética (EMI):**
+   Para evitar falsos disparos durante a varredura do Auto-Leveler causados pelo ruído da fonte de alimentação ou motores de passo:
+   * Solde um **capacitor cerâmico de $100\text{nF}$** diretamente em paralelo entre os pinos **A5 (Probe)** e **GND** na CNC Shield V3.
+   * Certifique-se de que a parâmetro `$6=0` esteja configurado no GRBL (indica que a porta é Normalmente Aberta / ativada em LOW).
+

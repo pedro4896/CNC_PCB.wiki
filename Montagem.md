@@ -78,6 +78,18 @@ A mesa de trabalho serve de apoio para fixar os materiais a serem cortados ou as
 
 ---
 
+## 6. Passo 5: Montagem e Preparação do Sensor Touch Probe Z (`Probe-Z.3mf`)
+
+O bloco do sensor probe é utilizado para zeramento do eixo Z e mapeamento da superfície da placa de fenolite:
+1.  **Impressão 3D:** Imprima a peça [Probe-Z.3mf](file:///c:/Users/pedro/Documents/CNC_PCB/Modelo3D/Probe-Z.3mf) com infill mínimo de 30% para estabilidade mecânica.
+2.  **Instalação da Placa Condutora:** Fixe um disco metálico condutor (latão, cobre ou alumínio) no alojamento do bloco impresso.
+3.  **Conexão dos Cabos:**
+    * Solde a linha de sinal (conectada ao pino **A5 / SCL** da CNC Shield) na face metálica inferior/interna do bloco.
+    * Conecte o fio de terra (**GND**) a um clipe jacaré (alligator clip) flexível que possa ser preso na broca/mandril da Dremel durante a medição.
+4.  **Medição de Espessura Exata:** Meça a altura total do bloco Probe-Z montado utilizando um paquímetro digital (ex: **`16.00 mm`**). Guarde esta medição para inserir na ferramenta de Touch Probe do UGS Platform.
+
+---
+
 ## 💡 Dicas de Ajuste e Alinhamento Fino
 
 *   **Evite Apertar Tudo de Início:** Ao montar a estrutura de perfis e guias lineares, deixe os parafusos ligeiramente frouxos. Deslize o pórtico de ponta a ponta várias vezes. As guias lineares se auto-alinharão. Somente então aperte os parafusos definitivamente.
